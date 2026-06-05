@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap');
+
+.About {
+  background-color: var(--deep-navy);
+  padding: 0 2rem;
+}
+
+/* ── Header ── */
+.header-about {
+  text-align: center;
+}
+
+.header-about h2 {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', sans-serif;
+  font-size: 2.5rem;
+  font-weight: bolder;
+  padding-top: 3rem;
+  padding-bottom: 2rem;
+}
+
+.header-about h2::after {
+  content: '';
+  display: block;
+  width: 70px;
+  height: 1px;
+  margin: 2px auto 1px;
+  background: var(--gold);
+}
+
+/* ── First content ── */
+.first-content {
+  color: whitesmoke;
+  word-spacing: 5px;
+  max-width: 900px;
+  margin: 0 auto 2rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* ── Icons ── */
+.About-icons {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin: 2rem auto 5rem;
+  max-width: 1000px;
+  animation: slide 1.4s ease-out;
+}
+
+@keyframes slide {
+    0%{
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    100%{
+         transform: translateY(0);
+         opacity: 1;
+    }
+}
+
+.icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1 1 200px;
+  max-width: 250px;
+}
+
+.icon img {
+  width: 160px;
+  height: 160px;
+  border-radius: 15%;
+}
+
+.About-icons p {
+  color: whitesmoke;
+}
+
+.About-icons h3 {
+  color: var(--gold);
+  margin: 0.75rem 0 0.5rem;
+}
+
+.About-icons ul {
+  list-style: none;
+  color: whitesmoke;
+  padding: 0;
+  margin: 0;
+}
+
+/* ── Second content ── */
+.second-content {
+  max-width: 900px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.second-content h2 {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 30px;
+}
+
+.second-content h2::after {
+  content: '';
+  display: block;
+  margin: 5px auto 1px;
+  width: 100px;
+  height: 1px;
+  background-color: var(--gold);
+}
+
+.second-content p {
+  color: whitesmoke;
+  line-height: 1.8;
+  word-spacing: 4px;
+  text-align: left;
+}
+
+/* ── Third content ── */
+.third-content {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.third-content-header {
+  color: var(--gold);
+  font-size: 1.5rem;
+  font-family: 'Cormorant Garamond', sans-serif;
+  font-weight: 800;
+}
+
+.third-content-header::after {
+  content: '';
+  display: block;
+  margin: 5px auto 10px;
+  width: 300px;
+  height: 1px;
+  background-color: var(--gold);
+}
+
+.third-content h2 {
+  color: var(--gold);
+  margin-top: 40px;
+}
+
+.third-content p {
+  color: whitesmoke;
+  line-height: 1.8;
+}
+
+.lastp {
+  padding-bottom: 50px;
+}
+
+/* ── Stats ── */
+.stats {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 2rem 0 50px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.stat {
+  text-align: center;
+  flex: 1 1 120px;
+}
+
+.stat h2 {
+  color: var(--gold);
+  font-size: 3rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 500;
+}
+
+.stat p {
+  color: whitesmoke;
+}
+
+/* ── Tablet ── */
+@media (max-width: 768px) {
+  .About {
+    padding: 0 1.5rem;
+  }
+
+  .header-about h2 {
+    font-size: 2rem;
+  }
+
+  .About-icons {
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .icon img {
+    width: 130px;
+    height: 130px;
+  }
+
+  .second-content h2 {
+    font-size: 1.75rem;
+  }
+
+  .third-content-header {
+    font-size: 1.25rem;
+  }
+
+  .third-content-header::after {
+    width: 200px;
+  }
+
+  .stat h2 {
+    font-size: 2.25rem;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 480px) {
+  .About {
+    padding: 0 1rem;
+  }
+
+  .header-about h2 {
+    font-size: 1.75rem;
+    padding-top: 2rem;
+  }
+
+  .first-content {
+    font-size: 14px;
+    word-spacing: 2px;
+  }
+
+  .About-icons {
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+
+  .icon {
+    max-width: 100%;
+  }
+
+  .icon img {
+    width: 110px;
+    height: 110px;
+  }
+
+  .second-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .second-content p {
+    font-size: 14px;
+  }
+
+  .third-content-header {
+    font-size: 1.1rem;
+  }
+
+  .third-content-header::after {
+    width: 150px;
+  }
+
+  .third-content h2 {
+    font-size: 1.25rem;
+    margin-top: 24px;
+  }
+
+  .third-content p {
+    font-size: 14px;
+  }
+
+  .stats {
+    gap: 1.5rem;
+  }
+
+  .stat h2 {
+    font-size: 2rem;
+  }
+
+  .stat p {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&display=swap');
+
+.partners {
+  background: #0a0f1e;
+  padding: 60px 6vw;
+  min-width: 100%;
+  overflow-x: visible;
+}
+
+.header-partners {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  color: #c9a84c;
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+.header-partners::after{
+    content: '';
+    display: block;
+    margin:12px auto 1px;
+    width: 150px;
+    height:1px;
+    background-color: var(--gold);
+}
+
+
+.cards-partners {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.card-partner {
+  background: white;
+  border-radius: 10px;
+  padding: 36px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-partner:hover {
+  box-shadow: 0 6px 18px rgba(201, 168, 76, 0.3);
+}
+
+.card-partner img {
+  width: 130px;
+  height: 80px;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .cards-partners {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .cards-partners {
+    grid-template-columns: 1fr;
+  }
+}
