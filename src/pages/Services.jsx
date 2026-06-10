@@ -1,104 +1,93 @@
-import React from 'react'
-import { motion } from 'framer-motion'
+import React from "react";
+import { motion } from "framer-motion";
 import "./Services.css";
 
- 
+// Import icons
+import {
+  MdMobileFriendly,
+  MdWeb,
+  MdBusinessCenter,
+  MdPayment,
+} from "react-icons/md";
 
-//parent container
+// Parent container animation
 const containerVariant = {
-  hidden:{opacity:0,},
-  
-visible: { opacity: 1, transition: { staggerChildren: 0.15 , delayChildren:0.1} }
-  
-
-}
-  
-  // child container
-const childContainerVariant = {
-  hidden: {
-     opacity:0, y: 100
-  },
+  hidden: { opacity: 0 },
   visible: {
-    opacity: 1, y: 0,
-    transition: { duration: 0.6, ease: "easeIn" },
-    
-    
-  }
-}
-  
+    opacity: 1,
+    transition: { staggerChildren: 0.15, delayChildren: 0.1 },
+  },
+};
 
+// Child card animation
+const childContainerVariant = {
+  hidden: { opacity: 0, y: 50 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
+};
 
 const Services = () => {
+  const servicesData = [
+    {
+      id: 1,
+      title: "Mobile App Development",
+      description:
+        "We develop Android and iOS applications to meet your business needs. Smartphone solutions that transform how you connect with customers.",
+      icon: <MdMobileFriendly />,
+    },
+    {
+      id: 2,
+      title: "Web Application Development",
+      description:
+        "Secure, user-friendly web applications that help businesses move online while staying focused on customer commitment.",
+      icon: <MdWeb />,
+    },
+    {
+      id: 3,
+      title: "Enterprise Application Development",
+      description:
+        "Customized applications for business requirements, deployable across corporate networks, intranet, and enterprise systems.",
+      icon: <MdBusinessCenter />,
+    },
+    {
+      id: 4,
+      title: "Payment Solutions",
+      description:
+        "Cashless payment ecosystems with management information systems to improve operational efficiency across industries.",
+      icon: <MdPayment />,
+    },
+  ];
+
   return (
-    <motion.div
+    <motion.section
       id="services"
       className="services"
       variants={containerVariant}
       initial="hidden"
       whileInView="visible"
+      viewport={{ once: false, amount: 0.2 }} 
     >
       <h1 className="services-content">OUR SERVICES</h1>
-      <motion.div className="cards-container">
-        <motion.div
-          className="card"
-          variants={childContainerVariant}
-          whileHover={{ scale: 1.05 }}
-        >
-          <h2 className="services-mobapp">Mobile App Development</h2>
-          <p>
-            It is no secret that smartphones have become a part of our daily
-            life and you need just the right applications to do the things you
-            need. We develop Android and iOS applications to meet your business
-            needs.
-          </p>
-        </motion.div>
 
-        <motion.div
-          className="card"
-          variants={childContainerVariant}
-          whileHover={{ scale: 1.05 }}
-        >
-          <h2 className="webapp">Web Application Development</h2>
-          <p>
-            As businesses move online, they need a trusted partner to help them
-            achieve this while staying focused on their commitment to the
-            customer. Our web-based applications are not only secure but also
-            friendly to use.
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="card"
-          variants={childContainerVariant}
-          whileHover={{ scale: 1.05 }}
-        >
-          <h2>Enterprise Application Development</h2>
-          <p>
-            These are customized applications for business requirements and can
-            be deployed on a variety of platforms across corporate networks,
-            intranet etc.
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="card"
-          variants={childContainerVariant}
-          whileHover={{ scale: 1.05 }}
-        >
-          <h2>Payment Solution</h2>
-          <p>
-            Nepserv Consults limited is involved in developing cashless payment
-            ecosystems across different industries. It has developed Nepserv
-            Vantage, a payments solution coupled with a management information
-            system designed to improve efficiency of operations for players in
-            the Micro Finance Industry..
-          </p>
-        </motion.div>
-      </motion.div>
-    </motion.div>
+      <div className="cards-container">
+        {servicesData.map((service, index) => (
+          <motion.div
+            key={service.id}
+            className="card"
+            variants={childContainerVariant}
+            whileHover={{ y: -5, transition: { duration: 0.2 } }}
+          >
+            <div className="card-icon">{service.icon}</div>
+            <h2>{service.title}</h2>
+            <p>{service.description}</p>
+          </motion.div>
+        ))}
+      </div>
+    </motion.section>
   );
+};
 
-}
-
-
-export default Services
+export default Services;

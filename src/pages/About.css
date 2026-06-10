@@ -1,8 +1,62 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap');
 
+:root {
+  --theme-blue: #0082CF;
+  --theme-blue-light: #1a55c2;
+  --theme-blue-dark: #0a2e6e;
+  --theme-red: #EC1C24;
+  --light-bg: #f8fafc;
+  --text-dark: #1e293b;
+  --text-light: black;
+  --white: #ffffff;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Progress Bar (optional - add to App.js) */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--theme-blue), var(--theme-red));
+  transform-origin: 0%;
+  z-index: 1001;
+}
+
+/* Main Container */
 .About {
-  background-color: var(--deep-navy);
-  padding: 0 2rem;
+  background: #e6ece9;
+  padding: 0 2rem 4rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animated Background Overlay */
+.About::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 50%, rgba(0, 130, 207, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.About::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 80% 50%, rgba(236, 28, 36, 0.03) 0%, transparent 50%);
+  pointer-events: none;
 }
 
 /* ── Header ── */
@@ -11,54 +65,102 @@
 }
 
 .header-about h2 {
-  color: var(--gold);
+  color: var(--theme-blue);
   font-family: 'Cormorant Garamond', sans-serif;
-  font-size: 2.5rem;
-  font-weight: bolder;
-  padding-top: 3rem;
-  padding-bottom: 2rem;
+  font-size: 2rem;
+  font-weight: 700;
+  padding-top: 4rem;
+  padding-bottom: 1.5rem;
+  letter-spacing: -0.5px;
+  position: relative;
+  display: inline-block;
+}
+
+.header-about h2::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--theme-blue), var(--theme-red));
+  transition: width 0.6s ease;
+}
+
+.header-about h2.animate::before {
+  width: 80px;
 }
 
 .header-about h2::after {
   content: '';
   display: block;
-  width: 70px;
-  height: 1px;
-  margin: 2px auto 1px;
-  background: var(--gold);
+  width: 80px;
+  height: 2px;
+  margin: 1rem auto 0;
+  border-radius: 2px;
+  margin: 4px auto 1px;
+  background: linear-gradient(90deg, var(--theme-blue), var(--theme-red));
 }
 
 /* ── First content ── */
 .first-content {
-  color: whitesmoke;
-  word-spacing: 5px;
+  color: var(--text-dark);
   max-width: 900px;
-  margin: 0 auto 2rem;
+  margin: 0 auto 3rem;
   line-height: 1.8;
   text-align: center;
+  font-size: 1.05rem;
+  background: var(--white);
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
 }
 
-/* ── Icons ── */
+.first-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 130, 207, 0.05), transparent);
+  transition: left 0.5s ease;
+}
+
+.first-content:hover::before {
+  left: 100%;
+}
+
+.first-content:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0, 130, 207, 0.15);
+}
+
+/* ── Icons Section ── */
 .About-icons {
   display: flex;
   justify-content: space-around;
-  align-items: flex-start;
+  align-items: stretch;
   flex-wrap: wrap;
-  gap: 2.5rem;
-  margin: 2rem auto 5rem;
-  max-width: 1000px;
-  animation: slide 1.4s ease-out;
+  gap: 2rem;
+  margin: 3rem auto 5rem;
+  max-width: 1100px;
 }
 
+/* Base animation for icons */
 @keyframes slide {
-    0%{
-        transform: translateY(100px);
-        opacity: 0;
-    }
-    100%{
-         transform: translateY(0);
-         opacity: 1;
-    }
+  0% {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .icon {
@@ -66,194 +168,530 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  flex: 1 1 200px;
-  max-width: 250px;
+  flex: 1 1 250px;
+  background: var(--white);
+  padding: 2rem 1.5rem;
+  border-radius: 24px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border-radius: 15%;
+  position: relative;
+  overflow: hidden;
+  animation: slide 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+/* Stagger animations */
+.icon:nth-child(1) { animation-delay: 0.1s; }
+.icon:nth-child(2) { animation-delay: 0.2s; }
+.icon:nth-child(3) { animation-delay: 0.3s; }
+
+/* Shine effect on hover */
+.icon::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0, 130, 207, 0.1) 0%, transparent 70%);
+  transform: rotate(45deg);
+  transition: transform 0.5s ease;
+  opacity: 0;
+}
+
+.icon:hover::before {
+  transform: rotate(45deg) translate(50%, 50%);
+  opacity: 1;
+}
+
+.icon:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 130, 207, 0.2);
+}
+
+/* Icon border animation on hover - REMOVED RED */
+.icon::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--theme-blue);
+  transition: width 0.4s ease;
+}
+
+.icon:hover::after {
+  width: 100%;
+}
+
+.icon:hover .icon-image-wrapper {
+  transform: scale(1.05);
 }
 
 .icon img {
-  width: 160px;
-  height: 160px;
-  border-radius: 15%;
+  width: auto;
+  height: auto;
+  max-width: 55px;
+  max-height: 55px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease;
 }
 
-.About-icons p {
-  color: whitesmoke;
+.icon:hover img {
+  transform: scale(1.1);
 }
 
-.About-icons h3 {
-  color: var(--gold);
-  margin: 0.75rem 0 0.5rem;
+.icon h3 {
+  color: var(--theme-blue);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0.75rem 0 1rem;
+  letter-spacing: 1px;
+  position: relative;
+  display: inline-block;
 }
 
-.About-icons ul {
+.icon p {
+  color: black;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.icon ul {
   list-style: none;
-  color: whitesmoke;
   padding: 0;
   margin: 0;
 }
 
-/* ── Second content ── */
-.second-content {
-  max-width: 900px;
-  margin: 0 auto 40px;
-  text-align: center;
+.icon ul li {
+  color: black;
+  padding: 0.3rem 0;
+  font-size: 0.95rem;
+  transition: transform 0.3s ease, color 0.3s ease;
 }
 
+.icon ul li:hover {
+  transform: translateX(5px);
+  color: var(--theme-blue);
+}
+
+/* ── Second content (Expertise) - REMOVED RED HOVER EFFECTS ── */
+.second-content {
+  max-width: 1000px;
+  margin: 4rem auto;
+  text-align: center;
+  background: linear-gradient(135deg, var(--theme-blue) 0%, var(--theme-blue-dark) 100%);
+  padding: 3rem;
+  border-radius: 32px;
+  box-shadow: 0 20px 40px rgba(0, 130, 207, 0.2);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.second-content:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0, 130, 207, 0.3);
+}
+
+/* REMOVED the animated border glow with red */
+/* REMOVED the gradient border effect */
+
 .second-content h2 {
-  color: var(--gold);
+  color: var(--white);
   font-family: 'Cormorant Garamond', sans-serif;
-  font-size: 2rem;
-  font-weight: 800;
-  margin-bottom: 30px;
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
 }
 
 .second-content h2::after {
   content: '';
   display: block;
-  margin: 5px auto 1px;
-  width: 100px;
-  height: 1px;
-  background-color: var(--gold);
+  margin: 0.8rem auto 0;
+  width: 80px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.second-content:hover h2::after {
+  width: 120px;
 }
 
 .second-content p {
-  color: whitesmoke;
+  color: rgba(255, 255, 255, 0.95);
   line-height: 1.8;
-  word-spacing: 4px;
   text-align: left;
+  font-size: 1rem;
 }
 
 /* ── Third content ── */
 .third-content {
-  max-width: 900px;
-  margin: 0 auto;
+  max-width: 1000px;
+  margin: 0 auto 4rem;
   text-align: center;
 }
 
 .third-content-header {
-  color: var(--gold);
-  font-size: 1.5rem;
+  color: var(--theme-blue);
+  font-size: 2rem;
   font-family: 'Cormorant Garamond', sans-serif;
-  font-weight: 800;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  position: relative;
+  display: inline-block;
 }
 
 .third-content-header::after {
   content: '';
   display: block;
-  margin: 5px auto 10px;
-  width: 300px;
-  height: 1px;
-  background-color: var(--gold);
+  margin: 0.8rem auto 0;
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--theme-blue), var(--theme-red));
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.third-content-header:hover::after {
+  width: 150px;
+}
+
+.quality-box,
+.expertise-box {
+  background: var(--white);
+  padding: 2rem;
+  margin: 1.5rem 0;
+  border-radius: 24px;
+  text-align: left;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Animated gradient border on hover - KEPT BUT WITHOUT RED DOMINANCE */
+.quality-box::before,
+.expertise-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(0, 130, 207, 0.05), rgba(0, 130, 207, 0.02));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.quality-box:hover::before,
+.expertise-box:hover::before {
+  opacity: 1;
+}
+
+.quality-box p,
+.expertise-box p {
+  color: black;
+  position: relative;
+  z-index: 1;
+}
+
+.quality-box:hover,
+.expertise-box:hover {
+  transform: translateX(10px) translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 130, 207, 0.15);
 }
 
 .third-content h2 {
-  color: var(--gold);
-  margin-top: 40px;
+  color: var(--theme-blue);
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.quality-box:hover h2,
+.expertise-box:hover h2 {
+  transform: translateX(5px);
 }
 
 .third-content p {
-  color: whitesmoke;
-  line-height: 1.8;
+  color: black;
+  line-height: 1.7;
+  font-size: 1rem;
+  position: relative;
+  z-index: 1;
 }
 
-.lastp {
-  padding-bottom: 50px;
-}
-
-/* ── Stats ── */
+/* ── Stats Section - REMOVED UNDERLINE ON HOVER ── */
 .stats {
   display: flex;
   justify-content: space-around;
   align-items: center;
   flex-wrap: wrap;
   gap: 2rem;
-  padding: 2rem 0 50px;
-  max-width: 900px;
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, var(--theme-blue) 0%, var(--theme-blue-dark) 100%);
+  border-radius: 32px;
+  max-width: 1000px;
   margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background for stats */
+.stats::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .stat {
   text-align: center;
-  flex: 1 1 120px;
+  flex: 1 1 150px;
+  padding: 1rem;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.stat:hover {
+  transform: translateY(-10px);
 }
 
 .stat h2 {
-  color: var(--gold);
+  color: var(--white);
   font-size: 3rem;
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: 500;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  font-family: 'Jost', sans-serif;
+  display: inline-block;
+  position: relative;
 }
+
+/* REMOVED the underline effect on hover */
+/* The ::after pseudo-element has been completely removed */
 
 .stat p {
-  color: whitesmoke;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+  letter-spacing: 1px;
+  transition: transform 0.3s ease;
 }
 
-/* ── Tablet ── */
+.stat:hover p {
+  transform: translateY(3px);
+}
+
+/* ── Scroll Animation Classes for Framer Motion ── */
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-left {
+  animation: fadeInLeft 0.7s ease-out forwards;
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-in-right {
+  animation: fadeInRight 0.7s ease-out forwards;
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.scale-up {
+  animation: scaleUp 0.5s ease-out forwards;
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Float animation for icons */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.icon:hover {
+  animation: float 2s ease-in-out infinite;
+}
+
+/* Pulse animation for stats - MODIFIED to be more subtle */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.stat h2 {
+  animation: pulse 3s ease-in-out infinite;
+}
+
+/* ── Tablet Responsive ── */
 @media (max-width: 768px) {
   .About {
-    padding: 0 1.5rem;
+    padding: 0 1.5rem 3rem;
   }
 
   .header-about h2 {
-    font-size: 2rem;
+    font-size: 2.2rem;
+    padding-top: 3rem;
   }
 
-  .About-icons {
-    gap: 2rem;
-    margin-bottom: 3rem;
+  .first-content {
+    padding: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .icon {
+    padding: 1.5rem;
   }
 
   .icon img {
-    width: 130px;
-    height: 130px;
+    max-width: 45px;
+    max-height: 45px;
+  }
+
+  .icon h3 {
+    font-size: 1.2rem;
+  }
+
+  .second-content {
+    padding: 2rem;
   }
 
   .second-content h2 {
-    font-size: 1.75rem;
+    font-size: 1.8rem;
   }
 
   .third-content-header {
-    font-size: 1.25rem;
-  }
-
-  .third-content-header::after {
-    width: 200px;
+    font-size: 1.6rem;
   }
 
   .stat h2 {
-    font-size: 2.25rem;
+    font-size: 2.2rem;
+  }
+  
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
   }
 }
 
-/* ── Mobile ── */
+/* ── Mobile Responsive ── */
 @media (max-width: 480px) {
   .About {
-    padding: 0 1rem;
+    padding: 0 1rem 2rem;
   }
 
   .header-about h2 {
-    font-size: 1.75rem;
+    font-size: 1.8rem;
     padding-top: 2rem;
   }
 
   .first-content {
-    font-size: 14px;
-    word-spacing: 2px;
+    padding: 1.2rem;
+    font-size: 0.9rem;
   }
 
   .About-icons {
     flex-direction: column;
-    align-items: center;
-    margin-bottom: 2rem;
+    gap: 1.5rem;
   }
 
   .icon {
-    max-width: 100%;
+    width: 100%;
   }
 
   .icon img {
-    width: 110px;
-    height: 110px;
+    max-width: 40px;
+    max-height: 40px;
+  }
+
+  .second-content {
+    padding: 1.5rem;
   }
 
   .second-content h2 {
@@ -261,28 +699,30 @@
   }
 
   .second-content p {
-    font-size: 14px;
+    font-size: 0.9rem;
   }
 
   .third-content-header {
-    font-size: 1.1rem;
-  }
-
-  .third-content-header::after {
-    width: 150px;
+    font-size: 1.3rem;
   }
 
   .third-content h2 {
-    font-size: 1.25rem;
-    margin-top: 24px;
+    font-size: 1.3rem;
   }
 
   .third-content p {
-    font-size: 14px;
+    font-size: 0.9rem;
+  }
+
+  .quality-box,
+  .expertise-box {
+    padding: 1.2rem;
   }
 
   .stats {
+    flex-direction: column;
     gap: 1.5rem;
+    padding: 2rem;
   }
 
   .stat h2 {
@@ -290,6 +730,35 @@
   }
 
   .stat p {
-    font-size: 13px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --light-bg: #1a1a2e;
+    --text-dark: #e2e8f0;
+    --white: #16213e;
+  }
+  
+  .About {
+    background: #0f0f1a;
+  }
+  
+  .first-content,
+  .icon,
+  .quality-box,
+  .expertise-box {
+    background: #1a1a2e;
+    color: #e2e8f0;
+  }
+  
+  .icon p,
+  .icon ul li,
+  .third-content p,
+  .quality-box p,
+  .expertise-box p {
+    color: #cbd5e1;
   }
 }

@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&display=swap');
 
 .partners {
-  background: #0a0f1e;
+  background: var(--deep-navy);
   padding: 60px 6vw;
   min-width: 100%;
   overflow-x: visible;
@@ -10,7 +10,8 @@
 .header-partners {
   font-family: 'Cormorant Garamond', serif;
   font-size: 2.5rem;
-  color: #c9a84c;
+  border-left: 3px solid ;
+  color: #0082CF;
   text-align: center;
   margin-bottom: 30px;
   font-weight: 600;
@@ -21,8 +22,8 @@
     display: block;
     margin:12px auto 1px;
     width: 150px;
-    height:1px;
-    background-color: var(--gold);
+    height: 2px;
+   background: linear-gradient(90deg, #0082CF, #EC1C24);
 }
 
 
@@ -46,7 +47,7 @@
 }
 
 .card-partner:hover {
-  box-shadow: 0 6px 18px rgba(201, 168, 76, 0.3);
+   box-shadow: 0 6px 18px  #0082CF;
 }
 
 .card-partner img {

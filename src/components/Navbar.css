@@ -3,13 +3,17 @@
   justify-content: space-between;
   align-items: center;
   padding: 0 2rem;
-  backdrop-filter: blur(10px);
-  background: rgba(244, 246, 250, 0.85);
-  box-shadow: 0 1px 20px rgba(0, 0, 0, 0.3);
+  /* backdrop-filter: blur(10px); */
+  background: white;
+  /* background: rgba(0, 0, 0, 0.3);  */
+  box-shadow: 0 1px 20px rgba(0, 0, 0, 0.3); 
   height: 70px;
   position: sticky;
   top: 0;
   z-index: 1000;
+  /* box-shadow: rgba(0, 0, 0, 0.774); */
+
+  
 }
 
 .navbar-logo {
@@ -23,13 +27,15 @@
   gap: 30px;
   margin: 0;
   padding: 0;
+   /* mix-blend-mode: difference; */
 }
 
 .navbar-links a {
-  color: black;
+ 
+color: #0F4299;
   text-decoration: none;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 700;
   position: relative;
   font-family: sans-serif;
   transition: color 0.3s;

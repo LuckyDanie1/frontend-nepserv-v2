@@ -1,13 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap');
 
 :root {
-  --deep-navy: #0a0f1e;
+  --deep-navy: #F8FAFC;
   --gold: #c9a84c;
   --gold-light: #e8c97a;
   --card-bg: #0f1729;
   --card-border: rgba(201, 168, 76, 0.25);
   --text-light: #f0ece0;
   --text-muted: #8a8fa8;
+  --whitesmoke: black;
+  --black: #0f1729;
 }
 
 .products {
