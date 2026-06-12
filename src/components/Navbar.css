@@ -27,7 +27,7 @@
   gap: 30px;
   margin: 0;
   padding: 0;
-   /* mix-blend-mode: difference; */
+   
 }
 
 .navbar-links a {
@@ -61,7 +61,7 @@ color: #0F4299;
   width: 100%;
 }
 
-/* ── Hamburger button ── */
+/* Hamburger button */
 .hamburger {
   display: none;
   flex-direction: column;
@@ -93,7 +93,6 @@ color: #0F4299;
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* ── Mobile menu ── */
 @media (max-width: 768px) {
   .hamburger {
     display: flex;

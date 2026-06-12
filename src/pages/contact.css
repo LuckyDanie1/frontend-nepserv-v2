@@ -1,9 +1,7 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap');
-
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap");
 :root {
-  --theme-blue: #0082CF;
-  --theme-red: #EC1C24;
+  --theme-blue: #0082cf;
+  --theme-red: #ec1c24;
   --theme-blue-dark: #0066a3;
   --bg-light: #e6ece9;
   --text-dark: #1e293b;
@@ -17,11 +15,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4rem 1.5rem;
+  padding: 3rem 1.5rem;
 }
 
 .contact-section {
-  max-width: 1100px;
+  max-width: 1000px;
   width: 100%;
 }
 
@@ -29,66 +27,67 @@
   color: var(--theme-blue);
   font-size: 2.5rem;
   font-weight: 700;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
   text-align: center;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
   position: relative;
 }
 
 .contact-title::after {
-  content: '';
+  content: "";
   display: block;
-  width: 80px;
-  height: 3px;
-  margin: 0.8rem auto 0;
+  width: 90px;
+  height: 2px;
+  margin: 0.6rem auto 0;
   background: linear-gradient(90deg, var(--theme-blue), var(--theme-red));
   border-radius: 2px;
 }
 
-/* ── Grid ── */
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
-  gap: 3rem;
+  gap: 2rem;
   align-items: start;
 }
 
-/* ── Info column ── */
 .info-col p {
   color: var(--text-dark);
-  font-size: 1rem;
-  line-height: 1.7;
-  margin: 0 0 2rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0 0 1.5rem;
 }
 
-/* Fixed alignment for info items - labels on same vertical line */
 .info-item {
   display: grid;
-  grid-template-columns: 48px 85px 1fr;
-  gap: 1rem;
+  grid-template-columns: 40px 80px 1fr;
+  gap: 0.8rem;
   align-items: start;
-  margin-bottom: 1.8rem;
+  margin-bottom: 1.2rem;
   background: var(--white);
-  padding: 1rem;
-  border-radius: 16px;
+  padding: 0.8rem;
+  border-radius: 14px;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 .info-item:hover {
-  transform: translateX(8px);
-  box-shadow: 0 8px 20px rgba(0, 130, 207, 0.1);
+  transform: translateX(6px);
+  box-shadow: 0 6px 15px rgba(0, 130, 207, 0.1);
 }
 
 .info-icon {
-  width: 48px;
-  height: 48px;
-  background: linear-gradient(135deg, rgba(0, 130, 207, 0.1), rgba(236, 28, 36, 0.05));
-  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 130, 207, 0.1),
+    rgba(236, 28, 36, 0.05)
+  );
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   transition: all 0.3s ease;
 }
 
@@ -99,53 +98,52 @@
 
 .info-col h3 {
   color: var(--theme-blue);
-  font-size: 1rem;
+  font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin: 0;
-  padding-top: 14px;
+  padding-top: 10px;
 }
 
 .info-value {
   color: var(--text-light);
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   margin: 0;
-  line-height: 1.5;
-  padding-top: 14px;
+  line-height: 1.4;
+  padding-top: 10px;
 }
 
-/* ── Form column ── */
 .form-col {
   background: var(--white);
-  border-radius: 24px;
-  padding: 2rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
 }
 
 .form-col:hover {
-  box-shadow: 0 15px 40px rgba(0, 130, 207, 0.12);
-  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 130, 207, 0.12);
+  transform: translateY(-3px);
 }
 
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: 0.8rem;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .field label {
   color: var(--theme-blue);
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
   letter-spacing: 0.5px;
 }
 
@@ -153,10 +151,10 @@
 .field textarea {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  border-radius: 10px;
   color: var(--text-dark);
-  font-size: 0.9rem;
-  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  padding: 0.6rem 0.9rem;
   outline: none;
   transition: all 0.3s ease;
   font-family: inherit;
@@ -165,6 +163,7 @@
 .field input::placeholder,
 .field textarea::placeholder {
   color: #94a3b8;
+  font-size: 0.8rem;
 }
 
 .field input:focus,
@@ -174,44 +173,36 @@
   background: var(--white);
 }
 
-/* Validation styles for required fields */
 .field input:required:valid,
 .field textarea:required:valid {
   border-color: #10b981;
 }
 
-.field input:required:valid:focus,
-.field textarea:required:valid:focus {
-  border-color: #10b981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
-}
-
 .field textarea {
   resize: vertical;
-  min-height: 100px;
+  min-height: 80px;
 }
 
-/* Error message styling */
 .error-message {
   color: var(--theme-red);
-  font-size: 0.75rem;
-  margin-top: 0.25rem;
-  display: none;
-}
-
-.error-message {
+  font-size: 0.7rem;
+  margin-top: 0.2rem;
   display: block;
 }
 
 .submit-btn {
   width: 100%;
-  background: linear-gradient(135deg, var(--theme-blue), var(--theme-blue-dark));
+  background: linear-gradient(
+    135deg,
+    var(--theme-blue),
+    var(--theme-blue-dark)
+  );
   color: var(--white);
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  padding: 0.9rem;
+  padding: 0.75rem;
   border: none;
-  border-radius: 12px;
+  border-radius: 10px;
   cursor: pointer;
   letter-spacing: 0.04em;
   transition: all 0.3s ease;
@@ -221,13 +212,18 @@
 }
 
 .submit-btn::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
   transition: left 0.5s ease;
 }
 
@@ -236,63 +232,54 @@
 }
 
 .submit-btn:hover {
-  background: linear-gradient(135deg, var(--theme-blue-dark), var(--theme-blue));
+  background: linear-gradient(
+    135deg,
+    var(--theme-blue-dark),
+    var(--theme-blue)
+  );
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 130, 207, 0.3);
+  box-shadow: 0 6px 15px rgba(0, 130, 207, 0.3);
 }
 
 .submit-btn:active {
   transform: translateY(0);
 }
 
-.submit-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
 
-/* ── Footer Section - Blue Background with Reduced Height ── */
 .footer-section {
-  background: linear-gradient(135deg, #0082CF 0%, #0066a3 100%);
+  background: linear-gradient(135deg, #0082cf 0%, #0066a3 100%);
   position: relative;
   border-top: none;
-}
-
-/* Footer Headings - No underlines */
-.footer-grid h3 {
-  color: #ffffff;
-  font-size: 1rem;
-  margin-bottom: 0.8rem;
-  font-weight: 600;
-  position: relative;
-  display: inline-block;
-}
-
-/* Remove the underline completely */
-.footer-grid h3::after {
-  display: none;
-}
-
-/* Optional hover effect instead of underline */
-.footer-grid h3:hover {
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  max-width: 1200px;
+  gap: 1.2rem;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 2rem 2rem 0;
 }
 
-/* Brand and text colors for blue background */
+.footer-grid h3 {
+  color: #ffffff;
+  font-size: 0.9rem;
+  margin-bottom: 0.7rem;
+  font-weight: 600;
+  position: relative;
+  display: inline-block;
+}
+
+.footer-grid h3::after {
+  display: none;
+}
+
 .col1 p,
 .col2 p,
 .Services li,
 .quick-links li {
   color: rgba(255, 255, 255, 0.85);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   line-height: 1.5;
 }
 
@@ -301,33 +288,36 @@
 .Services ul {
   list-style: none;
   padding: 0;
+  margin: 0;
 }
 
 .quick-links li,
 .Services li {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
   transition: all 0.3s ease;
 }
 
 .quick-links a {
   color: rgba(255, 255, 255, 0.85);
   text-decoration: none;
+  font-size: 0.75rem;
   transition: all 0.3s ease;
   position: relative;
 }
 
 .quick-links a::before {
-  content: '›';
+  content: "›";
   position: absolute;
-  left: -15px;
+  left: -12px;
   opacity: 0;
   transition: all 0.3s ease;
   color: #ffffff;
+  font-size: 0.75rem;
 }
 
 .quick-links a:hover {
   color: #ffffff;
-  padding-left: 15px;
+  padding-left: 12px;
 }
 
 .quick-links a:hover::before {
@@ -341,14 +331,14 @@
   cursor: pointer;
   position: relative;
   padding-left: 0;
+  font-size: 0.75rem;
 }
 
 .Services li:hover {
   color: #ffffff;
-  padding-left: 10px;
+  padding-left: 8px;
 }
 
-/* Contact Info in Footer */
 .contact-info-row {
   display: flex;
   align-items: flex-start;
@@ -357,9 +347,9 @@
 }
 
 .contact-info-row img {
-  width: 28px;
-  height: 28px;
-  padding: 5px;
+  width: 22px;
+  height: 22px;
+  padding: 4px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.15);
   transition: all 0.3s ease;
@@ -373,7 +363,7 @@
 
 .contact-info-row p {
   color: rgba(255, 255, 255, 0.85);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   line-height: 1.4;
   margin: 0;
 }
@@ -382,60 +372,58 @@
   margin-left: 0;
 }
 
-/* Bottom Bar */
 .last-grid {
   grid-column: 1 / -1;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 1.5rem;
-  padding: 1rem 0;
+  margin-top: 1.2rem;
+  padding: 0.8rem 0;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .col3 p {
   color: rgba(255, 255, 255, 0.7);
-  font-size: 0.7rem;
+  font-size: 0.65rem;
 }
 
 .col4 {
   display: flex;
-  gap: 0.8rem;
+  gap: 0.6rem;
 }
 
 .col4 a {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.9);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   transition: all 0.3s ease;
   text-decoration: none;
 }
 
 .col4 a:hover {
   background: #ffffff;
-  color: #0082CF;
-  transform: translateY(-3px);
+  color: #0082cf;
+  transform: translateY(-2px);
 }
 
-/* ── Responsive Design ── */
 @media (max-width: 768px) {
   .contact {
-    padding: 3rem 1.25rem;
+    padding: 2rem 1.25rem;
   }
 
   .contact-title {
-    font-size: 2rem;
+    font-size: 1.8rem;
   }
 
   .contact-grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.5rem;
   }
 
   .form-row {
@@ -443,18 +431,18 @@
   }
 
   .form-col {
-    padding: 1.5rem;
+    padding: 1.2rem;
   }
 
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
     padding: 1.5rem 1.5rem 0;
     gap: 1rem;
   }
 
   .last-grid {
     flex-direction: column;
-    gap: 0.8rem;
+    gap: 0.6rem;
     text-align: center;
     margin-top: 1rem;
   }
@@ -464,44 +452,8 @@
   }
 
   .info-item {
-    grid-template-columns: 40px 75px 1fr;
-    gap: 0.75rem;
-  }
-
-  .info-icon {
-    width: 40px;
-    height: 40px;
-    font-size: 1.2rem;
-  }
-
-  .info-col h3 {
-    font-size: 0.85rem;
-    padding-top: 10px;
-  }
-
-  .info-value {
-    font-size: 0.8rem;
-    padding-top: 10px;
-  }
-}
-
-@media (max-width: 480px) {
-  .contact {
-    padding: 2rem 1rem;
-  }
-
-  .contact-title {
-    font-size: 1.75rem;
-  }
-
-  .info-col p {
-    font-size: 0.9rem;
-  }
-
-  .info-item {
     grid-template-columns: 35px 70px 1fr;
-    gap: 0.5rem;
-    padding: 0.75rem;
+    gap: 0.6rem;
   }
 
   .info-icon {
@@ -519,35 +471,76 @@
     font-size: 0.75rem;
     padding-top: 8px;
   }
+}
+
+@media (max-width: 480px) {
+  .contact {
+    padding: 1.5rem 1rem;
+  }
+
+  .contact-title {
+    font-size: 1.5rem;
+  }
+
+  .info-col p {
+    font-size: 0.85rem;
+  }
+
+  .info-item {
+    grid-template-columns: 30px 65px 1fr;
+    gap: 0.5rem;
+    padding: 0.6rem;
+  }
+
+  .info-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 0.9rem;
+  }
+
+  .info-col h3 {
+    font-size: 0.7rem;
+    padding-top: 6px;
+  }
+
+  .info-value {
+    font-size: 0.7rem;
+    padding-top: 6px;
+  }
 
   .submit-btn {
-    font-size: 0.85rem;
-    padding: 0.75rem;
+    font-size: 0.8rem;
+    padding: 0.65rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.2rem 1rem 0;
   }
 
   .footer-grid h3 {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
 
   .col1 p,
   .col2 p,
   .Services li,
   .quick-links li {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
   }
 
   .col3 p {
-    font-size: 0.65rem;
+    font-size: 0.6rem;
   }
 
   .col4 a {
-    width: 30px;
-    height: 30px;
-    font-size: 0.8rem;
+    width: 26px;
+    height: 26px;
+    font-size: 0.7rem;
   }
 }
 
-/* Animation Classes for Framer Motion */
 @keyframes fadeInUp {
   from {
     opacity: 0;

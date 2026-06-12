@@ -8,21 +8,20 @@ import img5 from "../assets/4k-images/img5.png";
 import img6 from "../assets/4k-images/img6.png";
 import { motion, AnimatePresence } from "framer-motion";
 
-// Array of your images for background slideshow
+
 const backgroundImages = [img1, img2, img3, img4, img5, img6];
 
-// Rotating phrases - only one word shows at a time
+
 const rotatingPhrases = [
   { text: "Financial solutions", color: "#FFFFFF" },
-  { text: "Tech innovations", color: "#60A5FA" }, // Light blue
-  { text: "Digital transformation", color: "#EF4444" }, // Red
+  { text: "Tech innovations", color: "#60A5FA" },
+  { text: "Digital transformation", color: "#EF4444" },
 ];
 
 const Hero = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [phraseIndex, setPhraseIndex] = useState(0);
 
-  // Rotating phrases animation (changes every 4 seconds)
   useEffect(() => {
     const interval = setInterval(() => {
       setPhraseIndex((prev) => (prev + 1) % rotatingPhrases.length);
@@ -30,7 +29,7 @@ const Hero = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // Background image slideshow (changes every 5 seconds)
+  
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % backgroundImages.length);
@@ -40,7 +39,7 @@ const Hero = () => {
 
   return (
     <div className="hero">
-      {/* Background Image with Zoom Animation */}
+      
       <motion.div
         key={currentImageIndex}
         initial={{ scale: 1.1 }}
@@ -51,12 +50,12 @@ const Hero = () => {
         <img src={backgroundImages[currentImageIndex]} alt="Background" />
       </motion.div>
 
-      {/* Dark Gradient Overlay */}
+      
       <div className="hero-overlay"></div>
 
-      {/* Centered Content */}
+    
       <div className="hero-content">
-        {/* Rotating Phrase - Centered */}
+        
         <div className="hero-phrase-wrapper">
           <AnimatePresence mode="wait">
             <motion.h1

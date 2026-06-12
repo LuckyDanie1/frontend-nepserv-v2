@@ -28,7 +28,7 @@ const Navbar = () => {
 
       <button
         className={`hamburger ${isOpen ? "open" : ""}`}
-        onClick={() => setIsOpen(!isOpen)} /*opens our hamburger menu*/
+        onClick={() => setIsOpen(!isOpen)} 
         aria-label="Toggle menu"
       >
         <span />

@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import missionlogo from "../assets/images/missionlogo.png";
 import visionlogo from "../assets/images/visionlogo.png";
 import circle from "../assets/images/circle.png";
+import { FaStar, FaBriefcase } from "react-icons/fa";
 import "./About.css";
 
 const About = () => {
@@ -65,7 +66,7 @@ const About = () => {
 
   return (
     <div className="About">
-      {/* Header Section - Animates every time it comes into view */}
+      
       <motion.div
         initial="hidden"
         whileInView="visible"
@@ -77,7 +78,7 @@ const About = () => {
         </div>
       </motion.div>
 
-      {/* First Content Section */}
+      
       <motion.div
         initial="hidden"
         whileInView="visible"
@@ -98,7 +99,7 @@ const About = () => {
         </div>
       </motion.div>
 
-      {/* Icons Section */}
+      
       <motion.div
         initial="hidden"
         whileInView="visible"
@@ -179,8 +180,15 @@ const About = () => {
             whileHover={{ scale: 1.02, x: 10 }}
             transition={{ duration: 0.3 }}
           >
-            <h2>Quality</h2>
-            <p>At NepServ we ensure quality in all our products and services</p>
+            <div className="box-icon-wrapper">
+              <FaStar className="box-icon" />
+            </div>
+            <div className="box-content">
+              <h2>Quality</h2>
+              <p>
+                At NepServ we ensure quality in all our products and services
+              </p>
+            </div>
           </motion.div>
 
           <motion.div
@@ -188,12 +196,17 @@ const About = () => {
             whileHover={{ scale: 1.02, x: 10 }}
             transition={{ duration: 0.3 }}
           >
-            <h2>Experience & Expertise</h2>
-            <p>
-              The combination of working with our partners and our technological
-              experts positions us to stand out from all other fintech companies
-              around the globe.
-            </p>
+            <div className="box-icon-wrapper">
+              <FaBriefcase className="box-icon" />
+            </div>
+            <div className="box-content">
+              <h2>Experience & Expertise</h2>
+              <p>
+                The combination of working with our partners and our
+                technological experts positions us to stand out from all other
+                fintech companies around the globe.
+              </p>
+            </div>
           </motion.div>
         </div>
       </motion.div>

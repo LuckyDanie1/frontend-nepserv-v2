@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import "./Services.css";
 
-// Import icons
+// Our icons
 import {
   MdMobileFriendly,
   MdWeb,
@@ -59,6 +59,15 @@ const Services = () => {
         "Cashless payment ecosystems with management information systems to improve operational efficiency across industries.",
       icon: <MdPayment />,
     },
+    /*{
+      id: 5,
+      title: "Payment Solutions",
+      description:
+        "Cashless payment ecosystems with management information systems to improve operational efficiency across industries.",
+      icon: <MdPayment />,
+    },*/
+
+
   ];
 
   return (

@@ -11,12 +11,12 @@
   --white: #ffffff;
 }
 
-/* Smooth scroll behavior */
+
 html {
   scroll-behavior: smooth;
 }
 
-/* Progress Bar (optional - add to App.js) */
+/* 
 .progress-bar {
   position: fixed;
   top: 0;
@@ -26,9 +26,9 @@ html {
   background: linear-gradient(90deg, var(--theme-blue), var(--theme-red));
   transform-origin: 0%;
   z-index: 1001;
-}
+}*/
 
-/* Main Container */
+
 .About {
   background: #e6ece9;
   padding: 0 2rem 4rem;
@@ -36,7 +36,7 @@ html {
   overflow-x: hidden;
 }
 
-/* Animated Background Overlay */
+
 .About::before {
   content: '';
   position: absolute;
@@ -59,7 +59,7 @@ html {
   pointer-events: none;
 }
 
-/* ── Header ── */
+
 .header-about {
   text-align: center;
 }
@@ -103,7 +103,7 @@ html {
   background: linear-gradient(90deg, var(--theme-blue), var(--theme-red));
 }
 
-/* ── First content ── */
+/*First conten */
 .first-content {
   color: var(--text-dark);
   max-width: 900px;
@@ -140,7 +140,6 @@ html {
   box-shadow: 0 8px 30px rgba(0, 130, 207, 0.15);
 }
 
-/* ── Icons Section ── */
 .About-icons {
   display: flex;
   justify-content: space-around;
@@ -151,7 +150,7 @@ html {
   max-width: 1100px;
 }
 
-/* Base animation for icons */
+
 @keyframes slide {
   0% {
     transform: translateY(50px);
@@ -181,12 +180,11 @@ html {
   opacity: 0;
 }
 
-/* Stagger animations */
 .icon:nth-child(1) { animation-delay: 0.1s; }
 .icon:nth-child(2) { animation-delay: 0.2s; }
 .icon:nth-child(3) { animation-delay: 0.3s; }
 
-/* Shine effect on hover */
+
 .icon::before {
   content: '';
   position: absolute;
@@ -210,7 +208,7 @@ html {
   box-shadow: 0 12px 30px rgba(0, 130, 207, 0.2);
 }
 
-/* Icon border animation on hover - REMOVED RED */
+
 .icon::after {
   content: '';
   position: absolute;
@@ -278,7 +276,7 @@ html {
   color: var(--theme-blue);
 }
 
-/* ── Second content (Expertise) - REMOVED RED HOVER EFFECTS ── */
+
 .second-content {
   max-width: 1000px;
   margin: 4rem auto;
@@ -297,8 +295,7 @@ html {
   box-shadow: 0 25px 50px rgba(0, 130, 207, 0.3);
 }
 
-/* REMOVED the animated border glow with red */
-/* REMOVED the gradient border effect */
+
 
 .second-content h2 {
   color: var(--white);
@@ -330,7 +327,7 @@ html {
   font-size: 1rem;
 }
 
-/* ── Third content ── */
+
 .third-content {
   max-width: 1000px;
   margin: 0 auto 4rem;
@@ -374,9 +371,39 @@ html {
   position: relative;
   overflow: hidden;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
 }
 
-/* Animated gradient border on hover - KEPT BUT WITHOUT RED DOMINANCE */
+.box-icon-wrapper {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--theme-blue) 0%, var(--theme-blue-dark) 100%);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.box-icon {
+  font-size: 2rem;
+  color: var(--white);
+  transition: all 0.3s ease;
+}
+
+.quality-box:hover .box-icon-wrapper,
+.expertise-box:hover .box-icon-wrapper {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 5px 15px rgba(0, 130, 207, 0.3);
+}
+
+.box-content {
+  flex: 1;
+}
+
 .quality-box::before,
 .expertise-box::before {
   content: '';
@@ -432,7 +459,7 @@ html {
   z-index: 1;
 }
 
-/* ── Stats Section - REMOVED UNDERLINE ON HOVER ── */
+
 .stats {
   display: flex;
   justify-content: space-around;
@@ -448,7 +475,7 @@ html {
   overflow: hidden;
 }
 
-/* Animated background for stats */
+
 .stats::before {
   content: '';
   position: absolute;
@@ -493,8 +520,6 @@ html {
   position: relative;
 }
 
-/* REMOVED the underline effect on hover */
-/* The ::after pseudo-element has been completely removed */
 
 .stat p {
   color: rgba(255, 255, 255, 0.9);
@@ -507,7 +532,7 @@ html {
   transform: translateY(3px);
 }
 
-/* ── Scroll Animation Classes for Framer Motion ── */
+
 .fade-in-up {
   animation: fadeInUp 0.6s ease-out forwards;
 }
@@ -568,7 +593,7 @@ html {
   }
 }
 
-/* Float animation for icons */
+
 @keyframes float {
   0% {
     transform: translateY(0px);
@@ -585,7 +610,7 @@ html {
   animation: float 2s ease-in-out infinite;
 }
 
-/* Pulse animation for stats - MODIFIED to be more subtle */
+
 @keyframes pulse {
   0% {
     transform: scale(1);
@@ -602,7 +627,6 @@ html {
   animation: pulse 3s ease-in-out infinite;
 }
 
-/* ── Tablet Responsive ── */
 @media (max-width: 768px) {
   .About {
     padding: 0 1.5rem 3rem;
@@ -657,6 +681,21 @@ html {
     100% {
       transform: translateY(0px);
     }
+  }
+
+  .quality-box,
+  .expertise-box {
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+
+  .box-icon-wrapper {
+    width: 50px;
+    height: 50px;
+  }
+
+  .box-icon {
+    font-size: 1.5rem;
   }
 }
 
@@ -717,6 +756,18 @@ html {
   .quality-box,
   .expertise-box {
     padding: 1.2rem;
+    flex-direction: column;
+    text-align: center;
+    gap: 0.8rem;
+  }
+
+  .box-icon-wrapper {
+    width: 45px;
+    height: 45px;
+  }
+
+  .box-icon {
+    font-size: 1.3rem;
   }
 
   .stats {
@@ -734,7 +785,7 @@ html {
   }
 }
 
-/* Dark mode support (optional) */
+
 @media (prefers-color-scheme: dark) {
   :root {
     --light-bg: #1a1a2e;
