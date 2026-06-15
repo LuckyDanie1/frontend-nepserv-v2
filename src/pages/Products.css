@@ -1,4 +1,6 @@
 
+
+
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap');
 
 .products {
@@ -47,6 +49,9 @@
   align-items: center;
   text-align: center;
   cursor: pointer;
+ /* width:300px;
+  height: 250px;
+  justify-content: space-between;*/
 }
 
 .card-product:hover {

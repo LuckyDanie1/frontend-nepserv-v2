@@ -79,7 +79,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="hero-subtitle"
         >
-         Creating technology and financial solutions for everyone.
+         CREATING TECHNOLOGY FOR EVERYONE
         </motion.p>
       </div>
     </div>
